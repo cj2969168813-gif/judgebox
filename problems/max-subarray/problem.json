@@ -1,0 +1,21 @@
+{
+  "id": "max-subarray",
+  "title": "最大子数组和",
+  "description": "给定一个整数数组，找到具有最大和的连续子数组，返回其和。\n\n注意：子数组至少包含一个元素。\n\n输入格式：一行空格分隔的整数\n输出格式：一个整数，最大子数组和",
+  "difficulty": "medium",
+  "time_limit_ms": 3000,
+  "memory_limit_mb": 256,
+  "starter_code": "# 最大子数组和\n# 输入：一行空格分隔的整数\n# 输出：最大连续子数组的和\n\nnums = list(map(int, input().split()))\n\n# TODO: 找到最大子数组和\n# 提示：试试 Kadane 算法，维护当前子数组和与全局最大值\n",
+  "sample_solution": "nums = list(map(int, input().split()))\n\nmax_sum = cur = nums[0]\nfor n in nums[1:]:\n    cur = max(n, cur + n)\n    max_sum = max(max_sum, cur)\n\nprint(max_sum)\n",
+  "public_cases": [
+    {"case_id": "pub-1", "stdin": "-2 1 -3 4 -1 2 1 -5 4", "expected": "6"},
+    {"case_id": "pub-2", "stdin": "1", "expected": "1"}
+  ],
+  "tags": ["array", "dynamic-programming", "kadane"],
+  "adversarial_seed": [
+    {"case_id": "adv-seed-1", "stdin": "-1 -2 -3 -4", "expected": "-1", "mutation_note": "全负数"},
+    {"case_id": "adv-seed-2", "stdin": "5 4 -1 7 8", "expected": "23", "mutation_note": "大部分正数"},
+    {"case_id": "adv-seed-3", "stdin": "-2147483648", "expected": "-2147483648", "mutation_note": "极端最小值"},
+    {"case_id": "adv-seed-4", "stdin": "0 0 0 0", "expected": "0", "mutation_note": "全零"}
+  ]
+}

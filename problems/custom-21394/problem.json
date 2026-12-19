@@ -1,0 +1,34 @@
+{
+  "id": "custom-21394",
+  "title": "数值的整数次方（快速幂）",
+  "description": "实现一个函数 Power(base, exponent)，计算 base 的 exponent 次方（即 base^exponent）。\n\n要求：\n1. 不得使用任何库函数或内置的幂运算符（如 ** 、pow()、math.pow() 等），必须自己实现。\n2. 不需要考虑大数问题（结果用浮点数表示即可）。\n3. 必须保证效率：exponent 的绝对值可能高达 10^9，因此需要使用快速幂（二分 / 位运算）算法，把时间复杂度降到 O(log|exponent|)，逐次相乘的 O(n) 做法会超时。\n\n【输入格式】\n一行（或两行）读入两个用空白分隔的值：\n- 第一个值是实数 base（可能为整数、小数、负数，也可能为 0）\n- 第二个值是整数 exponent（可能为负数）\n\n【输出格式】\n输出一行，为 base^exponent 的结果，保留 6 位小数（使用类似 \"%.6f\" 的格式）。\n\n【特殊约定】\n- 当 exponent == 0 时，结果恒为 1（包括 base == 0 的情况，即约定 0^0 = 1）。\n- 当 exponent < 0 时，结果为 1 / (base^(-exponent))。\n- 若 base == 0 且 exponent < 0，则数学上无定义，此时输出字符串 ERROR。\n\n【样例说明】\n输入 \"2.0 10\"，即 2.0^10 = 1024，输出 \"1024.000000\"。\n\n【限制】\n时间限制：3000ms；内存限制：256MB。",
+  "difficulty": "easy",
+  "time_limit_ms": 3000,
+  "memory_limit_mb": 256,
+  "starter_code": "import sys\n\n\ndef power(base: float, exponent: int) -> float:\n    \"\"\"计算 base 的 exponent 次方（不允许使用 ** 、pow() 等库函数/运算符）\n\n    提示：\n    1. exponent == 0 时，直接返回 1.0\n    2. exponent < 0 时，先取相反数计算正指数，最后取倒数\n    3. 使用快速幂：把指数看成二进制，逐位判断，底数不断平方，\n       时间复杂度 O(log|exponent|)\n    \"\"\"\n    # TODO: 在这里实现快速幂逻辑\n    pass\n\n\ndef main():\n    data = sys.stdin.read().split()\n    base = float(data[0])\n    exponent = int(data[1])\n\n    # 0 的负数次方无定义\n    if base == 0.0 and exponent < 0:\n        print(\"ERROR\")\n        return\n\n    print(\"%.6f\" % power(base, exponent))\n\n\nmain()\n",
+  "sample_solution": "import sys\n\n\ndef power(base: float, exponent: int) -> float:\n    # exponent == 0 时结果恒为 1（约定 0^0 = 1）\n    if exponent == 0:\n        return 1.0\n\n    negative = False\n    if exponent < 0:\n        negative = True\n        exponent = -exponent\n\n    result = 1.0\n    b = base\n    e = exponent\n    # 快速幂：按二进制位处理指数\n    while e > 0:\n        if e & 1:\n            result *= b\n        b *= b\n        e >>= 1\n\n    if negative:\n        result = 1.0 / result\n    return result\n\n\ndef main():\n    data = sys.stdin.read().split()\n    base = float(data[0])\n    exponent = int(data[1])\n\n    if base == 0.0 and exponent < 0:\n        print(\"ERROR\")\n        return\n\n    print(\"%.6f\" % power(base, exponent))\n\n\nmain()\n",
+  "public_cases": [
+    {
+      "case_id": "pub-1",
+      "stdin": "2.0 10\n",
+      "expected": "1024.000000\n"
+    },
+    {
+      "case_id": "pub-2",
+      "stdin": "2.1 3\n",
+      "expected": "9.261000\n"
+    },
+    {
+      "case_id": "pub-3",
+      "stdin": "2.0 -2\n",
+      "expected": "0.250000\n"
+    }
+  ],
+  "tags": [
+    "数学",
+    "位运算",
+    "分治",
+    "递归"
+  ],
+  "adversarial_seed": []
+}

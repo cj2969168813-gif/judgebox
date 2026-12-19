@@ -1,0 +1,7 @@
+{
+  "cases": [
+    {"case_id": "hid-1", "stdin": "-2 -1", "expected": "-1"},
+    {"case_id": "hid-2", "stdin": "1 2 3 4 5", "expected": "15"},
+    {"case_id": "hid-3", "stdin": "3 -1 2 -1 5 -3 4 -2 1", "expected": "9"}
+  ]
+}

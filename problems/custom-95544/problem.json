@@ -1,0 +1,28 @@
+{
+  "id": "custom-95544",
+  "title": "判断回文数",
+  "description": "## 题目描述\n\n回文数是指从左往右读和从右往左读完全一样的数字，例如 `121`、`12321`、`7` 都是回文数，而 `100`、`123`、`10` 都不是回文数。\n\n给定一个非负整数 `n`，请判断它的十进制表示（不含前导零）是否为回文数。\n\n## 输入格式\n\n一行，包含一个非负整数 `n`（`0 <= n <= 10^18`）。\n\n保证输入不含前导零（当 `n = 0` 时输入为 `0`）。\n\n## 输出格式\n\n输出一行：\n\n- 若 `n` 是回文数，输出 `Yes`\n- 否则输出 `No`\n\n输出区分大小写，不要输出多余的空格或字符。\n\n## 样例说明\n\n- 输入 `121`：正读 `121`，反读 `121`，相同，输出 `Yes`。\n- 输入 `10`：正读 `10`，反读 `01`，不同（且以 0 结尾的数不可能回文），输出 `No`。\n- 输入 `0`：单个数字，正读反读都是 `0`，输出 `Yes`。\n\n## 限制\n\n- 时间限制：1000ms\n- 内存限制：64MB\n\n## 进阶要求（不影响正确性判定）\n\n尝试不使用字符串反转，而用纯数学方法（只反转数字的一半）在 O(log n) 时间内完成判断。",
+  "difficulty": "easy",
+  "time_limit_ms": 1000,
+  "memory_limit_mb": 64,
+  "starter_code": "# 判断回文数\n# 思路提示（数学方法，只反转数字的一半）：\n#   1. 负数一定不是回文数。\n#   2. 若 n != 0 且 n % 10 == 0，说明它以 0 结尾，而回文数首位不能为 0，直接返回 False。\n#   3. 用 reversed_half 累积 n 的末位数字，同时把 n 除以 10；\n#      当 n <= reversed_half 时循环结束（此时数字已被“对半切开”）。\n#   4. 位数为偶数时 n == reversed_half；位数为奇数时中间那一位在左半部分，\n#      需要比较 n == reversed_half // 10。\n\n\ndef is_palindrome(n: int) -> bool:\n    # TODO: 在这里实现回文判断逻辑，返回 True / False\n    pass\n\n\ndef main():\n    # TODO: 读取一行输入，解析为整数 n，然后输出 \"Yes\" 或 \"No\"\n    n = int(input().strip())\n    print(\"Yes\" if is_palindrome(n) else \"No\")\n\n\nif __name__ == \"__main__\":\n    main()\n",
+  "sample_solution": "def is_palindrome(n: int) -> bool:\n    \"\"\"判断非负整数 n 是否为回文数（只反转数字的一半）。\"\"\"\n    if n < 0:\n        return False\n    # 以 0 结尾的非零数字一定不是回文数（回文数首位不能为 0）\n    if n != 0 and n % 10 == 0:\n        return False\n    reversed_half = 0\n    while n > reversed_half:\n        reversed_half = reversed_half * 10 + n % 10\n        n //= 10\n    # 偶数位：两半完全相等；奇数位：中间一位属于左半部分，去掉后再比较\n    return n == reversed_half or n == reversed_half // 10\n\n\ndef main():\n    line = input().strip()\n    while line == \"\":\n        line = input().strip()\n    n = int(line)\n    print(\"Yes\" if is_palindrome(n) else \"No\")\n\n\nif __name__ == \"__main__\":\n    main()\n",
+  "public_cases": [
+    {
+      "case_id": "pub-1",
+      "stdin": "121\n",
+      "expected": "Yes\n"
+    },
+    {
+      "case_id": "pub-2",
+      "stdin": "10\n",
+      "expected": "No\n"
+    }
+  ],
+  "tags": [
+    "math",
+    "string",
+    "two-pointers"
+  ],
+  "adversarial_seed": []
+}

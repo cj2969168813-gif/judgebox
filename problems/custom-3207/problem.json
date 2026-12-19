@@ -1,0 +1,34 @@
+{
+  "id": "custom-3207",
+  "title": "买卖股票的最佳时机（最多交易一次）",
+  "description": "给定一个整数数组 prices 表示一支股票每天的价格，其中 prices[i] 是第 i 天的价格。你只能选择某一天买入，并在未来的某一天卖出（即必须先买入后卖出），最多完成一笔交易。请计算你能获得的最大利润；如果无法获得任何利润（价格一直下跌或持平），则返回 0。\n\n【输入格式】\n第 1 行：一个整数 n，表示股票价格的天数（1 <= n <= 200000）。\n第 2 行（可能分多行给出，但数字总数恰好为 n）：n 个用空格分隔的整数 prices[i]，表示每天的价格（0 <= prices[i] <= 10^9）。\n\n【输出格式】\n输出一行一个整数，表示最多完成一笔交易可获得的最大利润。若无法获利则输出 0。\n\n【示例说明】\n输入 7 1 5 3 6 4：在第 2 天（价格 1）买入，第 5 天（价格 6）卖出，利润为 6 - 1 = 5，为最大利润。\n输入 7 6 4 3 1：价格单调下降，任何交易都会亏损，故输出 0（表示不交易）。\n\n【数据范围与提示】\nn = 1 时无法完成交易，输出 0。算法需要 O(n) 时间、O(1) 额外空间（不计输入存储）。",
+  "difficulty": "easy",
+  "time_limit_ms": 2000,
+  "memory_limit_mb": 128,
+  "starter_code": "# 买卖股票的最佳时机（最多交易一次）\n# 输入：\n#   第 1 行：n（天数）\n#   第 2 行：n 个整数，表示每天的价格（可能因换行被拆分，需要读完 n 个数）\n# 输出：最大利润（无法获利时输出 0）\n\ndef main():\n    data = input().split()\n    n = int(data[0])\n\n    prices = []\n    # 逐行读取，直到凑够 n 个价格（防止数据被换行拆开）\n    while len(prices) < n:\n        line = input().split()\n        prices.extend(int(x) for x in line)\n\n    # TODO: 在下面实现核心逻辑\n    # 思路提示（一次遍历，O(n) 时间，O(1) 空间）：\n    #   维护 min_price = 遍历到当前为止的最低价格\n    #   维护 best_profit = 当前已知的最大利润，初始为 0\n    #   对每个价格 p：\n    #       先用 p - min_price 尝试更新 best_profit（模拟“今天卖出”）\n    #       再用 p 更新 min_price（模拟“今天买入”）\n    best_profit = 0  # TODO: 计算并替换为真正的最大利润\n\n    print(best_profit)\n\n\nif __name__ == \"__main__\":\n    main()\n",
+  "sample_solution": "def main():\n    data = input().split()\n    n = int(data[0])\n\n    prices = []\n    while len(prices) < n:\n        line = input().split()\n        prices.extend(int(x) for x in line)\n\n    best_profit = 0\n    min_price = None\n    for p in prices:\n        if min_price is None or p < min_price:\n            min_price = p\n        else:\n            profit = p - min_price\n            if profit > best_profit:\n                best_profit = profit\n\n    print(best_profit)\n\n\nif __name__ == \"__main__\":\n    main()\n",
+  "public_cases": [
+    {
+      "case_id": "pub-1",
+      "stdin": "6\n7 1 5 3 6 4\n",
+      "expected": "5\n"
+    },
+    {
+      "case_id": "pub-2",
+      "stdin": "5\n7 6 4 3 1\n",
+      "expected": "0\n"
+    },
+    {
+      "case_id": "pub-3",
+      "stdin": "6\n3 2 6 5 0 3\n",
+      "expected": "4"
+    }
+  ],
+  "tags": [
+    "数组",
+    "一次遍历",
+    "动态规划",
+    "贪心"
+  ],
+  "adversarial_seed": []
+}

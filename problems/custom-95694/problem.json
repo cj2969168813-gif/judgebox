@@ -1,0 +1,32 @@
+{
+  "id": "custom-95694",
+  "title": "有效的括号",
+  "description": "给定一个只包括 '('，')'，'{'，'}'，'['，']' 的字符串 s，判断字符串是否有效。\n\n有效字符串需满足：\n1. 左括号必须用相同类型的右括号闭合；\n2. 左括号必须以正确的顺序闭合；\n3. 每个右括号都有一个对应的相同类型的左括号。\n\n【输入格式】\n一行，一个字符串 s，仅由 '(', ')', '[', ']', '{', '}' 六种字符组成，长度不超过 1000000。字符串可能为空（此时输入为一个空行）。\n\n【输出格式】\n一行，如果字符串有效输出小写的 true，否则输出小写的 false（注意输出必须全小写，不要输出 True/False 或 YES/NO）。\n\n【样例说明】\n输入 \"()\"：只有一个括号对，匹配成功，输出 true。\n输入 \"()[]{}\"：三对括号都正确匹配，输出 true。\n输入 \"(]\"：'(' 需要用 ')' 闭合，而输入是 ']'，类型不匹配，输出 false。\n输入 \"([)]\"：虽然每种括号数量正确，但交叉嵌套顺序错误，输出 false。\n输入 \"\"（空串）：没有任何括号，视为有效，输出 true。\n\n【数据范围与限制】\n时间限制 2000ms，内存限制 128MB。建议使用栈在 O(n) 时间、O(n) 空间内完成判断。",
+  "difficulty": "easy",
+  "time_limit_ms": 2000,
+  "memory_limit_mb": 128,
+  "starter_code": "def is_valid(s):\n    \"\"\"判断括号字符串 s 是否有效。\n\n    TODO: 在这里实现你的算法，思路提示：\n    1. 建立一个映射，例如 {')': '(', ']': '[', '}': '{'}。\n    2. 遍历字符串：\n       - 若当前字符是左括号 '('、'['、'{'，把它压入栈；\n       - 若当前字符是右括号，检查栈是否为空、栈顶是否是对应的左括号；\n         若栈为空或不匹配，直接返回 False，否则弹出栈顶。\n    3. 遍历结束后，栈为空说明全部匹配，返回 True，否则返回 False。\n    \"\"\"\n    # TODO: 请替换下面的实现\n    pass\n\n\ndef main():\n    try:\n        s = input().strip()\n    except EOFError:\n        s = \"\"\n    print(\"true\" if is_valid(s) else \"false\")\n\n\nif __name__ == \"__main__\":\n    main()\n",
+  "sample_solution": "def is_valid(s):\n    pairs = {')': '(', ']': '[', '}': '{'}\n    stack = []\n    for ch in s:\n        if ch in pairs:\n            if not stack or stack[-1] != pairs[ch]:\n                return False\n            stack.pop()\n        else:\n            stack.append(ch)\n    return len(stack) == 0\n\n\ndef main():\n    try:\n        s = input().strip()\n    except EOFError:\n        s = \"\"\n    print(\"true\" if is_valid(s) else \"false\")\n\n\nif __name__ == \"__main__\":\n    main()\n",
+  "public_cases": [
+    {
+      "case_id": "pub-1",
+      "stdin": "()",
+      "expected": "true"
+    },
+    {
+      "case_id": "pub-2",
+      "stdin": "()[]{}",
+      "expected": "true"
+    },
+    {
+      "case_id": "pub-3",
+      "stdin": "(]",
+      "expected": "false"
+    }
+  ],
+  "tags": [
+    "栈",
+    "字符串"
+  ],
+  "adversarial_seed": []
+}

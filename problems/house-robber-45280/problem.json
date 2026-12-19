@@ -1,0 +1,28 @@
+{
+  "id": "house-robber-45280",
+  "title": "打家劫舍 (House Robber)",
+  "description": "你是一个专业的小偷，计划偷窃沿街的房屋。每间房内都藏有一定的现金，且现金存放在一个代表每间房屋金额的非负整数数组 nums 中。\n\n这里所有的房屋紧挨着排列，相邻的房屋装有相互连通的防盗系统：如果两间相邻的房屋在同一晚上被小偷闯入，系统会自动报警。给定一个代表每个房屋存放金额的非负整数数组 nums，请计算在不触动警报装置的情况下，一夜之内能够偷窃到的最高金额。\n\n【输入格式】\n输入共若干行：\n第一行包含一个整数 n (1 <= n <= 10^5)，表示房屋的数量。\n第二行包含 n 个用空格分隔的非负整数 nums[i] (0 <= nums[i] <= 10^4)，依次表示每间房屋中的金额。\n（实现时应能容忍数字分布在多行或存在多余空白字符，以第一个整数为 n，随后读取 n 个金额。）\n\n【输出格式】\n输出一个整数，表示能够偷窃到的最高金额。\n\n【样例说明】\n输入 [1,2,3,1]：不能同时偷第 1、3 间（相邻），最优方案是偷第 1 间和第 3 间，金额为 1 + 3 = 4。\n输入 [1,2,3,1] 的另一种理解：偷第 2 间和第 4 间，金额为 2 + 1 = 3，不如 4，因此答案为 4。\n\n【限制】\n时间限制：3000ms；内存限制：256MB。要求算法时间复杂度为 O(n)，空间复杂度为 O(1) 为最优。",
+  "difficulty": "medium",
+  "time_limit_ms": 3000,
+  "memory_limit_mb": 256,
+  "starter_code": "def max_rob(nums):\n    # nums: List[int]，非负整数，表示每间房屋的金额\n    # 状态定义：dp[i] 表示考虑前 i 间房屋时能偷到的最大金额\n    # 转移方程：dp[i] = max(dp[i-1], dp[i-2] + nums[i-1])\n    #          （第 i 间不偷 / 偷第 i 间则不能偷第 i-1 间）\n    # TODO: 处理空数组的边界情况\n    # TODO: 使用两个变量滚动记录 dp[i-1] 与 dp[i-2]，把空间优化到 O(1)\n    # TODO: 返回最终的最大金额\n    pass\n\n\ndef main():\n    # 读取全部输入：第一个整数是 n，后面 n 个整数是每间房屋的金额\n    tokens = []\n    while True:\n        try:\n            line = input()\n        except EOFError:\n            break\n        tokens.extend(line.split())\n\n    if not tokens:\n        print(0)\n        return\n\n    n = int(tokens[0])\n    nums = [int(x) for x in tokens[1:1 + n]]\n\n    print(max_rob(nums))\n\n\nif __name__ == \"__main__\":\n    main()\n",
+  "sample_solution": "def max_rob(nums):\n    \"\"\"返回不偷相邻房屋情况下能偷到的最大金额，时间 O(n)，空间 O(1)。\"\"\"\n    if not nums:\n        return 0\n    prev2 = 0          # dp[i-2]\n    prev1 = 0          # dp[i-1]\n    for money in nums:\n        cur = max(prev1, prev2 + money)\n        prev2 = prev1\n        prev1 = cur\n    return prev1\n\n\ndef main():\n    tokens = []\n    while True:\n        try:\n            line = input()\n        except EOFError:\n            break\n        tokens.extend(line.split())\n\n    if not tokens:\n        print(0)\n        return\n\n    n = int(tokens[0])\n    nums = [int(x) for x in tokens[1:1 + n]]\n\n    print(max_rob(nums))\n\n\nif __name__ == \"__main__\":\n    main()\n",
+  "public_cases": [
+    {
+      "case_id": "pub-1",
+      "stdin": "4\n1 2 3 1\n",
+      "expected": "4\n"
+    },
+    {
+      "case_id": "pub-2",
+      "stdin": "5\n5 3 4 11 2\n",
+      "expected": "16\n"
+    }
+  ],
+  "tags": [
+    "动态规划",
+    "dp",
+    "数组"
+  ],
+  "adversarial_seed": []
+}

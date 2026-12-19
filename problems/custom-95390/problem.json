@@ -1,0 +1,34 @@
+{
+  "id": "custom-95390",
+  "title": "最长回文子串",
+  "description": "给定一个字符串 s，请在 s 中找出最长的回文子串（子串必须是连续的）。\n\n回文串指正读与反读完全相同的字符串，例如 \"a\"、\"aba\"、\"abba\" 都是回文串，而 \"ab\" 不是。\n\n输入格式：\n一行，一个字符串 s。注意 s 中可能包含空格等可见字符，因此必须读取整行内容，不能按空白字符切分。\n\n输出格式：\n一行，输出 s 的一个最长回文子串。若存在多个长度相同的最长回文子串，输出起始下标最小（即出现位置最靠前）的那一个。\n\n数据范围：\n1 <= |s| <= 1000，s 由可见 ASCII 字符（可以包含空格）组成。\n\n限制：时间限制 5000ms，内存限制 256MB。\n\n示例说明：\n输入 \"babad\"，最长回文子串长度为 3，可以是 \"bab\"（下标 0 开始）或 \"aba\"（下标 1 开始），按规则输出起始下标更小的 \"bab\"。\n输入 \"cbbd\"，最长回文子串为 \"bb\"。",
+  "difficulty": "medium",
+  "time_limit_ms": 5000,
+  "memory_limit_mb": 256,
+  "starter_code": "# 读取一行字符串（可能包含空格，必须读取整行，不要用 split）\ntry:\n    s = input()\nexcept EOFError:\n    s = \"\"\n\n\ndef longest_palindrome_substring(text):\n    \"\"\"返回 text 中最长的回文子串；长度相同时返回起始下标最小的那个。\"\"\"\n    # TODO: 使用「中心扩展法」，时间复杂度 O(n^2)：\n    #   1. 枚举中心位置 i，分别处理：\n    #      - 奇数长度回文：以 text[i] 为中心，向左右同时扩展\n    #      - 偶数长度回文：以 text[i] 与 text[i+1] 之间为中心，向左右同时扩展\n    #   2. 扩展时只要左右字符相等就继续向外走，直到越界或字符不等\n    #   3. 用 best_start / best_len 记录当前最优结果；\n    #      只有当新回文长度「严格大于」best_len 时才更新（这样自然保留了下标更靠前的答案）\n    # TODO: 返回 text[best_start:best_start + best_len]\n    pass\n\n\nprint(longest_palindrome_substring(s))\n",
+  "sample_solution": "def longest_palindrome_substring(text):\n    n = len(text)\n    if n == 0:\n        return \"\"\n\n    best_start = 0\n    best_len = 1\n\n    def expand(left, right):\n        # 从 (left, right) 向两侧扩展，返回最长回文的 (起点, 长度)\n        while left >= 0 and right < n and text[left] == text[right]:\n            left -= 1\n            right += 1\n        return left + 1, right - left - 1\n\n    for i in range(n):\n        # 奇数长度回文：中心是 text[i]\n        st, ln = expand(i, i)\n        if ln > best_len:\n            best_start, best_len = st, ln\n        # 偶数长度回文：中心在 text[i] 与 text[i+1] 之间\n        st, ln = expand(i, i + 1)\n        if ln > best_len:\n            best_start, best_len = st, ln\n\n    return text[best_start:best_start + best_len]\n\n\ndef main():\n    try:\n        s = input()\n    except EOFError:\n        s = \"\"\n    print(longest_palindrome_substring(s))\n\n\nmain()\n",
+  "public_cases": [
+    {
+      "case_id": "pub-1",
+      "stdin": "babad",
+      "expected": "bab"
+    },
+    {
+      "case_id": "pub-2",
+      "stdin": "cbbd",
+      "expected": "bb"
+    },
+    {
+      "case_id": "pub-3",
+      "stdin": "a",
+      "expected": "a"
+    }
+  ],
+  "tags": [
+    "string",
+    "two-pointers",
+    "palindrome",
+    "expand-around-center"
+  ],
+  "adversarial_seed": []
+}

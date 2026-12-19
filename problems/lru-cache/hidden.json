@@ -1,0 +1,14 @@
+{
+  "cases": [
+    {
+      "case_id": "hid-1",
+      "stdin": "3\nPUT 1 10\nPUT 2 20\nPUT 3 30\nGET 1\nGET 2\nGET 3",
+      "expected": "10\n20\n30"
+    },
+    {
+      "case_id": "hid-2",
+      "stdin": "2\nPUT 1 1\nPUT 2 2\nPUT 3 3\nPUT 4 4\nGET 1\nGET 2\nGET 3\nGET 4",
+      "expected": "-1\n-1\n3\n4"
+    }
+  ]
+}

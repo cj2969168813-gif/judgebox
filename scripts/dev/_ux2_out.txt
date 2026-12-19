@@ -1,0 +1,72 @@
+﻿{
+  "results": {
+    "login": {
+      "loggedIn": true
+    },
+    "openProblem": {
+      "title": "两数之和"
+    },
+    "wrongSubmit": {
+      "done": true,
+      "scoreCard": "0\nWrong Answer\n总耗时 958ms\n📄 导出报告",
+      "hasExportBtn": true,
+      "progress": [
+        "✓\n📊 正在分析代码质量...",
+        "✓\n📊 代码分析完成：复杂度 O(1) / O(1) (trivially, but does not solve the problem)，风格分 5",
+        "💾\n💾 提交记录已保存 (#209)",
+        "✅\n评测完成：WA | 得分 0.0"
+      ]
+    },
+    "hasSampleFromOwnerApi": false,
+    "acSubmit": {
+      "done": true,
+      "scoreCard": "100\nAccepted\n总耗时 776ms\n📄 导出报告\n📤 公开我的题解（所有人可见）",
+      "shareBtn": "📤 公开我的题解（所有人可见）",
+      "exportBtn": true,
+      "progress": [
+        "✓\n📊 正在分析代码质量...",
+        "✓\n📊 代码分析完成：复杂度 O(n) / O(n)，风格分 92",
+        "💾\n💾 提交记录已保存 (#210)",
+        "✅\n评测完成：AC | 得分 100.0"
+      ]
+    },
+    "share": {
+      "clicked": true,
+      "btnText": "🌍 已公开为题解（点击设为私有）"
+    },
+    "solutionsTab": {
+      "hasDave": true,
+      "text": "ux_dave_4191733 · Python · 2026/12/19 01:17:57\n100 分\n查看代码\n👍 0"
+    },
+    "report": {
+      "status": 200,
+      "contentType": "text/html; charset=utf-8"
+    },
+    "commentPost": {
+      "posted": true
+    },
+    "commentConfirm": {
+      "shown": true
+    },
+    "commentDelete": {
+      "stillThere": false,
+      "text": "发送\n还没有讨论，来发第一条吧。"
+    },
+    "mySubmissions": {
+      "text": "📋 我的提交记录\n两数之和 AC\n100\n2026/12/19 01:17:57 · 776ms · #210\n两数之和 WA\n0\n2026/12/19 01:17:01 · 958ms · #209"
+    },
+    "leaderboard": {
+      "hasDave": true,
+      "text": "🏆 排行榜\n#\t用户\t得分\t结果\t用时\n🥇\tux_dave_4191733\t100\tAC\t776ms"
+    },
+    "jsErrors": [],
+    "consoleMsgs": []
+  },
+  "created": {
+    "users": [
+      "ux_dave_4191733"
+    ]
+  },
+  "stamp": "4191733",
+  "uid": 264
+}

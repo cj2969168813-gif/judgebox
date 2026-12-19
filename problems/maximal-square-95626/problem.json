@@ -1,0 +1,33 @@
+{
+  "id": "maximal-square-95626",
+  "title": "最大正方形（Maximal Square）",
+  "description": "题目描述：\n给定一个由字符 '0' 和 '1' 组成的二维矩阵 matrix，大小为 m 行 n 列。请找出其中只包含 '1' 的最大正方形（正方形的边必须与矩阵边界平行），并返回该正方形的面积（边长的平方，而不是边长）。\n\n输入格式：\n第一行包含两个整数 m 和 n，用一个空格分隔，分别表示矩阵的行数和列数。\n接下来 m 行，每行恰好包含 n 个字符，字符为 '0' 或 '1'，字符之间没有空格，表示矩阵的一行。\n\n输出格式：\n输出一个整数，占一行，表示只包含 '1' 的最大正方形的面积。如果矩阵中不存在 '1'，则输出 0。\n\n数据范围：\n1 <= m, n <= 300\nmatrix[i][j] 属于 {'0', '1'}\n\n提示（动态规划）：\n设 dp[i][j] 表示以 (i, j) 为右下角的最大正方形的边长。\n若 matrix[i][j] == '0'，则 dp[i][j] = 0；\n若 matrix[i][j] == '1'，则 dp[i][j] = min(dp[i-1][j], dp[i][j-1], dp[i-1][j-1]) + 1（边界外的项视为 0）。\n最终答案为 max(dp) 的平方。\n\n时间限制：5000ms；内存限制：256MB。\n\n示例说明：\n输入\n4 5\n10100\n10111\n11111\n10010\n对应矩阵：\n[\"1\",\"0\",\"1\",\"0\",\"0\"]\n[\"1\",\"0\",\"1\",\"1\",\"1\"]\n[\"1\",\"1\",\"1\",\"1\",\"1\"]\n[\"1\",\"0\",\"0\",\"1\",\"0\"]\n最大正方形边长为 2，面积为 4，故输出 4。",
+  "difficulty": "medium",
+  "time_limit_ms": 5000,
+  "memory_limit_mb": 256,
+  "starter_code": "import sys\n\n\ndef solve(matrix):\n    \"\"\"\n    matrix: List[str]，长度为 m，每个字符串长度为 n，仅由 '0'/'1' 组成\n    返回值: int，只包含 '1' 的最大正方形的面积\n    \"\"\"\n    m = len(matrix)\n    n = len(matrix[0]) if m > 0 else 0\n\n    # TODO: 建立 dp 数组（可以是 (m+1) x (n+1)，多一行一列作为哨兵，避免边界判断）\n    #       dp[i][j] 表示以 matrix[i-1][j-1] 为右下角的最大正方形边长\n    # TODO: 按行按列遍历矩阵：\n    #       若 matrix[i-1][j-1] == '1'，则\n    #           dp[i][j] = min(dp[i-1][j], dp[i][j-1], dp[i-1][j-1]) + 1\n    #       同时用变量记录遍历过程中出现过的最大边长 best\n    # TODO: 返回 best * best（若矩阵中全是 '0'，best 为 0，返回 0）\n    return 0\n\n\ndef main():\n    data = sys.stdin.read().split()\n    if not data:\n        print(0)\n        return\n    m = int(data[0])\n    n = int(data[1])\n    # 把所有剩余字符拼接起来，再按每行 n 个字符切分（兼容行内是否含空格）\n    chars = \"\".join(data[2:])\n    matrix = [chars[i * n:(i + 1) * n] for i in range(m)]\n    print(solve(matrix))\n\n\nif __name__ == \"__main__\":\n    main()\n",
+  "sample_solution": "import sys\n\n\ndef solve(matrix):\n    if not matrix or not matrix[0]:\n        return 0\n    m = len(matrix)\n    n = len(matrix[0])\n\n    # dp[i][j] : 以 matrix[i-1][j-1] 为右下角的最大正方形边长\n    # 多开一行一列作为哨兵，全部初始化为 0\n    dp = [[0] * (n + 1) for _ in range(m + 1)]\n    best = 0\n\n    for i in range(1, m + 1):\n        row = matrix[i - 1]\n        cur = dp[i]\n        prev = dp[i - 1]\n        for j in range(1, n + 1):\n            if row[j - 1] == '1':\n                v = prev[j]\n                if cur[j - 1] < v:\n                    v = cur[j - 1]\n                if prev[j - 1] < v:\n                    v = prev[j - 1]\n                v += 1\n                cur[j] = v\n                if v > best:\n                    best = v\n    return best * best\n\n\ndef main():\n    data = sys.stdin.read().split()\n    if not data:\n        print(0)\n        return\n    m = int(data[0])\n    n = int(data[1])\n    chars = \"\".join(data[2:])\n    matrix = [chars[i * n:(i + 1) * n] for i in range(m)]\n    print(solve(matrix))\n\n\nif __name__ == \"__main__\":\n    main()\n",
+  "public_cases": [
+    {
+      "case_id": "pub-1",
+      "stdin": "4 5\n10100\n10111\n11111\n10010\n",
+      "expected": "4"
+    },
+    {
+      "case_id": "pub-2",
+      "stdin": "2 2\n01\n10\n",
+      "expected": "1"
+    },
+    {
+      "case_id": "pub-3",
+      "stdin": "1 1\n0\n",
+      "expected": "0"
+    }
+  ],
+  "tags": [
+    "动态规划",
+    "矩阵",
+    "网格DP"
+  ],
+  "adversarial_seed": []
+}

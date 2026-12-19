@@ -1,0 +1,28 @@
+{
+  "id": "two-sum-95271",
+  "title": "两数之和（Two Sum）",
+  "description": "给定一个整数数组 nums 和一个整数目标值 target，请在该数组中找出和为目标值 target 的那两个整数，并返回它们的数组下标。\n\n【输入格式】\n输入共若干行：\n- 第一行：两个整数 n 和 target，用一个空格分隔，分别表示数组元素个数和目标值。\n- 接下来：n 个整数（用空格分隔，允许分布在任意多行中，也可能与第一行之后紧接），表示数组 nums 的元素，按顺序编号为 0..n-1。\n\n【输出格式】\n输出一行，包含两个整数，用空格分隔，分别为满足 nums[i] + nums[j] == target 的两个下标 i 和 j（下标从 0 开始，且要求 i < j）。\n\n【数据范围与约定】\n- 2 <= n <= 10^5\n- 数组元素与 target 的绝对值均不超过 10^9\n- 题目保证有且仅有一组下标 (i, j)（i < j）满足条件，且同一个元素不能被使用两次\n- 时间限制：3000ms；内存限制：256MB\n\n【示例说明】\n输入 nums = [2,7,11,15], target = 9 时，因为 nums[0] + nums[1] = 2 + 7 = 9，所以输出 \"0 1\"。\n\n【进阶提示】\n暴力枚举需要 O(n^2) 时间，当 n 较大时会超时，建议使用哈希表把查找互补数 target - nums[i] 的复杂度降到 O(1)。",
+  "difficulty": "easy",
+  "time_limit_ms": 3000,
+  "memory_limit_mb": 256,
+  "starter_code": "# 两数之和（Two Sum）\n# 输入：\n#   第一行：n target\n#   之后：n 个整数（可能分布在多行，用空格分隔）\n# 输出：\n#   一行两个整数，升序的数组下标，用空格分隔\n\n\ndef main():\n    # TODO: 逐行读取所有输入（注意遇到文件结尾 EOFError 要退出循环），\n    #       并把所有空白分隔的 token 收集到一个列表中\n    tokens = []\n\n    # TODO: 从 tokens 中依次取出 n 和 target\n\n    # TODO: 取出接下来的 n 个整数，转换为 int，存入列表 nums\n\n    # TODO: 创建一个字典 seen，用于记录「已经遍历过的数值 -> 该数值的下标」\n\n    # TODO: 遍历 nums，对于当前位置 i 上的值 v：\n    #       1) 先判断 target - v 是否已经出现在 seen 中；\n    #          若出现，则按升序打印这两个下标（空格分隔）并 return\n    #       2) 否则把 v 及其下标 i 存入 seen\n    pass\n\n\nmain()\n",
+  "sample_solution": "def main():\n    tokens = []\n    while True:\n        try:\n            line = input()\n        except EOFError:\n            break\n        tokens.extend(line.split())\n\n    pos = 0\n    n = int(tokens[pos]); pos += 1\n    target = int(tokens[pos]); pos += 1\n\n    nums = []\n    for k in range(n):\n        nums.append(int(tokens[pos])); pos += 1\n\n    seen = {}\n    for i in range(n):\n        v = nums[i]\n        need = target - v\n        if need in seen:\n            j = seen[need]\n            if j > i:\n                print(j, i)\n            else:\n                print(i, j)\n            return\n        if v not in seen:\n            seen[v] = i\n\n\nmain()\n",
+  "public_cases": [
+    {
+      "case_id": "pub-1",
+      "stdin": "4 9\n2 7 11 15\n",
+      "expected": "0 1\n"
+    },
+    {
+      "case_id": "pub-2",
+      "stdin": "3 6\n3 2 4\n",
+      "expected": "1 2\n"
+    }
+  ],
+  "tags": [
+    "数组",
+    "哈希表",
+    "两数之和"
+  ],
+  "adversarial_seed": []
+}

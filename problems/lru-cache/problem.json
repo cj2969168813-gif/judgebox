@@ -1,0 +1,23 @@
+{
+  "id": "lru-cache",
+  "title": "LRU 缓存",
+  "description": "实现一个 LRU（最近最少使用）缓存。\n\n输入包含多行操作：\n- 第一行：缓存容量 capacity\n- 后续每行：PUT key value 或 GET key\n\n对于每个 GET 操作，输出对应的值（不存在输出 -1）。\n对于 PUT 操作，如果缓存已满，淘汰最久未使用的键。",
+  "difficulty": "medium",
+  "time_limit_ms": 5000,
+  "memory_limit_mb": 256,
+  "starter_code": "# LRU 缓存\n# 第一行输入容量，后续每行是 PUT key value 或 GET key\n# GET 操作需要输出结果\n\ncapacity = int(input())\n\n# TODO: 实现 LRU 缓存\n# 提示：可以用 OrderedDict 或手写双向链表 + 哈希表\n",
+  "sample_solution": "from collections import OrderedDict\n\ncapacity = int(input())\ncache = OrderedDict()\n\nimport sys\nfor line in sys.stdin:\n    parts = line.strip().split()\n    if not parts:\n        continue\n    if parts[0] == 'PUT':\n        key, val = int(parts[1]), int(parts[2])\n        if key in cache:\n            cache.move_to_end(key)\n        cache[key] = val\n        if len(cache) > capacity:\n            cache.popitem(last=False)\n    elif parts[0] == 'GET':\n        key = int(parts[1])\n        if key in cache:\n            cache.move_to_end(key)\n            print(cache[key])\n        else:\n            print(-1)\n",
+  "public_cases": [
+    {
+      "case_id": "pub-1",
+      "stdin": "2\nPUT 1 1\nPUT 2 2\nGET 1\nPUT 3 3\nGET 2\nGET 3",
+      "expected": "1\n-1\n3"
+    }
+  ],
+  "tags": ["design", "hash-table", "linked-list"],
+  "adversarial_seed": [
+    {"case_id": "adv-seed-1", "stdin": "1\nPUT 1 1\nPUT 2 2\nGET 1\nGET 2", "expected": "-1\n2", "mutation_note": "容量为1"},
+    {"case_id": "adv-seed-2", "stdin": "2\nPUT 1 1\nGET 1\nPUT 2 2\nPUT 3 3\nGET 1", "expected": "1\n1", "mutation_note": "GET刷新使用时间"},
+    {"case_id": "adv-seed-3", "stdin": "2\nPUT 1 1\nPUT 1 10\nGET 1", "expected": "10", "mutation_note": "重复PUT同一key"}
+  ]
+}

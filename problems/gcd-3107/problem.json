@@ -1,0 +1,29 @@
+{
+  "id": "gcd-3107",
+  "title": "最大公约数（GCD）",
+  "description": "给定 T 组正整数对 (a, b)，请计算每一组中 a 和 b 的最大公约数（Greatest Common Divisor，简记为 gcd）。\n\n【输入格式】\n第一行一个正整数 T，表示测试用例的数量。\n接下来 T 行，每行包含两个正整数 a 和 b，中间用一个空格分隔。\n\n【输出格式】\n输出 T 行，第 i 行输出第 i 组数据的最大公约数 gcd(a, b)。\n\n【数据范围与约定】\n1 <= T <= 1000\n1 <= a, b <= 10^9\n\n【时间与内存限制】\n时间限制：2000ms\n内存限制：64MB\n\n【样例说明】\n输入：\n3\n12 18\n7 13\n100 75\n\n输出：\n6\n1\n25\n\n其中 gcd(12, 18) = 6，gcd(7, 13) = 1（互质），gcd(100, 75) = 25。",
+  "difficulty": "easy",
+  "time_limit_ms": 2000,
+  "memory_limit_mb": 64,
+  "starter_code": "# 最大公约数（GCD）\n# 输入：第一行 T，接下来 T 行每行两个正整数 a 和 b\n# 输出：T 行，每行为 gcd(a, b)\n#\n# 提示：可以使用辗转相除法（欧几里得算法）\n#   gcd(a, b) = gcd(b, a mod b)，当 b == 0 时 gcd 为 a\n#   也可以直接使用 Python 标准库 math.gcd\n\nimport sys\n\n\ndef gcd(a, b):\n    # TODO: 实现辗转相除法求最大公约数\n    #  循环：当 b 不为 0 时，令 (a, b) = (b, a % b)\n    #  最后返回 a\n    pass\n\n\ndef main():\n    data = sys.stdin.read().split()\n    if not data:\n        return\n    t = int(data[0])\n    idx = 1\n    out = []\n    for _ in range(t):\n        a = int(data[idx])\n        b = int(data[idx + 1])\n        idx += 2\n        # TODO: 计算 a 和 b 的最大公约数并加入 out\n        out.append(0)\n    print(\"\\n\".join(map(str, out)))\n\n\nif __name__ == \"__main__\":\n    main()\n",
+  "sample_solution": "import sys\nfrom math import gcd\n\n\ndef main():\n    data = sys.stdin.read().split()\n    if not data:\n        return\n    t = int(data[0])\n    idx = 1\n    out = []\n    for _ in range(t):\n        a = int(data[idx])\n        b = int(data[idx + 1])\n        idx += 2\n        out.append(str(gcd(a, b)))\n    print(\"\\n\".join(out))\n\n\nif __name__ == \"__main__\":\n    main()\n",
+  "public_cases": [
+    {
+      "case_id": "pub-1",
+      "stdin": "3\n12 18\n7 13\n100 75\n",
+      "expected": "6\n1\n25\n"
+    },
+    {
+      "case_id": "pub-2",
+      "stdin": "2\n1 1\n2 2\n",
+      "expected": "1\n2\n"
+    }
+  ],
+  "tags": [
+    "数学",
+    "数论",
+    "gcd",
+    "欧几里得算法"
+  ],
+  "adversarial_seed": []
+}

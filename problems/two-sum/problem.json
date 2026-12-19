@@ -1,0 +1,20 @@
+{
+  "id": "two-sum",
+  "title": "两数之和",
+  "description": "给定一个整数列表和目标值 target，找出列表中两个数使得它们的和等于 target。返回这两个数的索引（从 0 开始），用空格分隔。\n\n假设每种输入恰好有一个解，且不能重复使用同一元素。\n\n输入格式：第一行是空格分隔的整数列表，第二行是 target\n输出格式：两个索引，空格分隔",
+  "difficulty": "easy",
+  "time_limit_ms": 3000,
+  "memory_limit_mb": 256,
+  "starter_code": "# 两数之和\n# 输入：第一行是整数列表，第二行是 target\n# 输出：两个索引，空格分隔\n\nnums = list(map(int, input().split()))\ntarget = int(input())\n\n# TODO: 找到两个数使它们的和等于 target\n# 提示：可以用哈希表记录已遍历的数\n",
+  "sample_solution": "nums = list(map(int, input().split()))\ntarget = int(input())\n\nseen = {}\nfor i, n in enumerate(nums):\n    complement = target - n\n    if complement in seen:\n        print(seen[complement], i)\n        break\n    seen[n] = i\n",
+  "public_cases": [
+    {"case_id": "pub-1", "stdin": "2 7 11 15\n9", "expected": "0 1"},
+    {"case_id": "pub-2", "stdin": "3 2 4\n6", "expected": "1 2"}
+  ],
+  "tags": ["array", "hash-table"],
+  "adversarial_seed": [
+    {"case_id": "adv-seed-1", "stdin": "-1 -2 -3 -4 -5\n-8", "expected": "2 4", "mutation_note": "负数输入"},
+    {"case_id": "adv-seed-2", "stdin": "0 0\n0", "expected": "0 1", "mutation_note": "全零输入"},
+    {"case_id": "adv-seed-3", "stdin": "1000000000 -1000000000\n0", "expected": "0 1", "mutation_note": "大数相加"}
+  ]
+}

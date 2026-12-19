@@ -1,0 +1,30 @@
+{
+  "id": "custom-1296",
+  "title": "最长递增队列",
+  "description": "有 n 个人要排成一列队列。已知每个人的身高 h 和体重 w。若从队首到队尾，每个人的身高都严格大于前一个人，并且体重也严格大于前一个人，则称这个队列是「合法的」。\n\n你可以自由决定让哪些人入队以及他们的先后顺序（不要求保持输入顺序），请求出最长合法队列的长度。\n\n输入格式：\n第一行一个整数 n（0 ≤ n ≤ 200000），表示人数。\n接下来 n 行，第 i 行包含两个整数 h_i 和 w_i（1 ≤ h_i, w_i ≤ 10^9），分别表示第 i 个人的身高和体重，用空格分隔。\n\n输出格式：\n输出一个整数，表示最长合法队列的长度。\n\n说明与提示：\n1. 由于要求「严格」递增，身高相同或体重相同的两个人不能同时出现在队列中。\n2. n 可能为 0，此时没有其他人，输出 0。\n3. 朴素做法是 O(n^2) 的动态规划，当 n = 200000 时会超时。推荐做法：先按身高升序排序，身高相同时按体重降序排序（这样在体重上求最长上升子序列时不会同时选到身高相同的人），然后在体重序列上求「严格递增」的最长上升子序列（LIS），使用二分（bisect_left）维护 tails 数组，可做到 O(n log n)。\n4. 时间限制：5000ms；内存限制：256MB。\n\n示例 1：\n输入：\n5\n65 100\n70 150\n56 90\n75 190\n60 95\n输出：\n5\n说明：按 (56,90) → (60,95) → (65,100) → (70,150) → (75,190) 排队，身高与体重都严格递增，长度为 5。\n\n示例 2：\n输入：\n4\n30 70\n35 80\n30 65\n50 90\n输出：\n3\n说明：身高为 30 的两个人只能选一个，最长可以是 (30,65) → (35,80) → (50,90)，长度为 3。",
+  "difficulty": "medium",
+  "time_limit_ms": 5000,
+  "memory_limit_mb": 256,
+  "starter_code": "# 最长递增队列\n#\n# 思路提示：\n#   1. 把所有人按身高 h 升序排序；身高相同时按体重 w 降序排序。\n#      这样在体重序列上求「严格递增」子序列时，同一个身高的两个人\n#      不可能被同时选中（因为他们体重是降序排列的）。\n#   2. 接着在体重序列上求严格递增的最长上升子序列 (LIS)，\n#      用 tails 数组 + bisect_left 可以做到 O(n log n)。\n#      注意：严格递增用 bisect_left，非递减才用 bisect_right。\n#\n# TODO: 读取第一行的 n，以及接下来 n 行的 (身高, 体重)\n# TODO: 按照 (身高升序, 体重降序) 排序\n# TODO: 用二分法在体重序列上求严格递增 LIS 的长度\n# TODO: 打印答案（n = 0 时答案为 0）\nfrom bisect import bisect_left\n\n\ndef main():\n    # TODO: 读入数据\n    pass\n\n\nmain()\n",
+  "sample_solution": "from bisect import bisect_left\n\n\ndef read_tokens():\n    \"\"\"逐行读取 stdin，产出所有以空白分隔的记号（使用 input()）。\"\"\"\n    while True:\n        try:\n            line = input()\n        except EOFError:\n            return\n        for tok in line.split():\n            yield tok\n\n\ndef main():\n    tokens = read_tokens()\n    first = next(tokens, None)\n    if first is None:\n        print(0)\n        return\n    n = int(first)\n\n    # 存成 (身高, -体重)，排序后即为「身高升序、体重降序」\n    people = []\n    for _ in range(n):\n        try:\n            h = int(next(tokens))\n            w = int(next(tokens))\n        except StopIteration:\n            break\n        people.append((h, -w))\n\n    people.sort()\n\n    # 在体重序列上求严格递增的 LIS\n    tails = []\n    for _, neg_w in people:\n        w = -neg_w\n        pos = bisect_left(tails, w)\n        if pos == len(tails):\n            tails.append(w)\n        else:\n            tails[pos] = w\n\n    print(len(tails))\n\n\nmain()\n",
+  "public_cases": [
+    {
+      "case_id": "pub-1",
+      "stdin": "5\n65 100\n70 150\n56 90\n75 190\n60 95\n",
+      "expected": "5"
+    },
+    {
+      "case_id": "pub-2",
+      "stdin": "4\n30 70\n35 80\n30 65\n50 90\n",
+      "expected": "3"
+    }
+  ],
+  "tags": [
+    "排序",
+    "二分查找",
+    "动态规划",
+    "最长上升子序列",
+    "贪心"
+  ],
+  "adversarial_seed": []
+}

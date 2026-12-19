@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+
+# 运行时数据与密钥
+.env
+data/
+*.db
+*.sqlite3
+
+# 临时文件
+.tmp-*
+*.log
+.DS_Store
+Thumbs.db
+
+# 本地协作/助手工作记录
+.workbuddy/

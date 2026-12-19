@@ -1,0 +1,19 @@
+{
+  "cases": [
+    {
+      "case_id": "hid-1",
+      "stdin": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "expected": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    {
+      "case_id": "hid-2",
+      "stdin": "ban",
+      "expected": "b"
+    },
+    {
+      "case_id": "hid-3",
+      "stdin": "abccba xyzzyx",
+      "expected": "abccba"
+    }
+  ]
+}

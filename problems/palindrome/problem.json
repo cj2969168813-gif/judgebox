@@ -1,0 +1,21 @@
+{
+  "id": "palindrome",
+  "title": "回文判断",
+  "description": "判断一个字符串是否是回文串（正读和反读相同）。忽略大小写和非字母数字字符。\n\n输入格式：一行字符串\n输出格式：\"true\" 或 \"false\"",
+  "difficulty": "easy",
+  "time_limit_ms": 2000,
+  "memory_limit_mb": 128,
+  "starter_code": "# 回文判断\n# 输入：一行字符串\n# 输出：true 或 false（忽略大小写和非字母数字字符）\n\ns = input()\n\n# TODO: 判断是否是回文\n# 提示：先过滤非字母数字字符并转小写，再比较正反\n",
+  "sample_solution": "s = input()\ncleaned = ''.join(c.lower() for c in s if c.isalnum())\nprint('true' if cleaned == cleaned[::-1] else 'false')\n",
+  "public_cases": [
+    {"case_id": "pub-1", "stdin": "A man, a plan, a canal: Panama", "expected": "true"},
+    {"case_id": "pub-2", "stdin": "race a car", "expected": "false"}
+  ],
+  "tags": ["string", "two-pointers"],
+  "adversarial_seed": [
+    {"case_id": "adv-seed-1", "stdin": "", "expected": "true", "mutation_note": "空字符串"},
+    {"case_id": "adv-seed-2", "stdin": "a", "expected": "true", "mutation_note": "单字符"},
+    {"case_id": "adv-seed-3", "stdin": ".,!?", "expected": "true", "mutation_note": "纯特殊字符"},
+    {"case_id": "adv-seed-4", "stdin": "AbBa", "expected": "true", "mutation_note": "大小写混合"}
+  ]
+}

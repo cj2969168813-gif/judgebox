@@ -1,0 +1,28 @@
+{
+  "id": "1-n-36978",
+  "title": "1 到 n 的整数求和",
+  "description": "【题目描述】\n给定一个正整数 n，请计算从 1 到 n 的所有整数之和，即 1 + 2 + 3 + ... + n。\n\n【输入格式】\n一行，包含一个正整数 n（1 <= n <= 1,000,000）。\n\n【输出格式】\n一行，输出一个整数，表示 1 + 2 + ... + n 的结果。\n\n【样例说明】\n输入 n = 10 时，1+2+3+...+10 = 55。\n\n【数据范围与限制】\n时间限制：3000ms；内存限制：256MB。请注意 n 最大可达 1,000,000，此时答案为 500000500000，超出了 32 位整数范围（在 Python 中无需担心大整数问题）。",
+  "difficulty": "easy",
+  "time_limit_ms": 3000,
+  "memory_limit_mb": 256,
+  "starter_code": "import sys\n\n\ndef main():\n    # 从标准输入读取一个正整数 n\n    data = sys.stdin.read().split()\n    n = int(data[0])\n\n    # TODO: 在这里计算 1 + 2 + ... + n 的和，并将结果保存到变量 total 中\n    # 提示 1: 可以使用循环累加\n    # 提示 2: 也可以使用等差数列求和公式 n * (n + 1) // 2\n    total = 0\n\n    # 输出结果\n    print(total)\n\n\nif __name__ == \"__main__\":\n    main()\n",
+  "sample_solution": "import sys\n\n\ndef main():\n    data = sys.stdin.read().split()\n    n = int(data[0])\n\n    # 等差数列求和公式：1 + 2 + ... + n = n * (n + 1) / 2\n    total = n * (n + 1) // 2\n\n    print(total)\n\n\nif __name__ == \"__main__\":\n    main()\n",
+  "public_cases": [
+    {
+      "case_id": "pub-1",
+      "stdin": "10\n",
+      "expected": "55\n"
+    },
+    {
+      "case_id": "pub-2",
+      "stdin": "5\n",
+      "expected": "15\n"
+    }
+  ],
+  "tags": [
+    "数学",
+    "循环",
+    "求和公式"
+  ],
+  "adversarial_seed": []
+}

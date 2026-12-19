@@ -1,0 +1,29 @@
+{
+  "id": "super-egg-drop-93225",
+  "title": "鸡蛋掉落（Super Egg Drop）",
+  "description": "你有 K 个完全相同的鸡蛋，并可以使用一栋从 1 到 N 层（共 N 层）的大楼。\n\n大楼中存在一个未知的临界楼层 F，满足 0 <= F <= N：\n- 从高于 F 的楼层扔下鸡蛋，鸡蛋一定会碎；\n- 从第 F 层或更低的楼层扔下鸡蛋，鸡蛋一定不会碎。\n\n每次操作你可以选择任意一个完整的鸡蛋，从任意楼层 X（1 <= X <= N）扔下它。碎掉的鸡蛋不能再使用。\n\n无论 F 的真实值是什么，你需要设计一种策略，保证能够唯一确定 F 的值。求这个策略在最坏情况下所需的最少扔蛋次数。\n\n【输入格式】\n一行，包含两个整数 K 和 N，用一个空格分隔，分别表示鸡蛋数量和楼层数量。\n\n【输出格式】\n一个整数，表示确定 F 所需的最少移动次数。\n\n【数据范围】\n1 <= K <= 100\n1 <= N <= 100000\n\n【时间限制】5000ms 【内存限制】256MB\n\n【样例说明】\n输入 2 6：有 2 个鸡蛋 6 层楼，最少需要 3 次（例如第一次从第 3 层扔，根据结果继续二分/线性探测），答案为 3。\n\n【提示】\n朴素的状态 DP f(k, n) = 1 + min over x { max(f(k-1, x-1), f(k, n-x)) } 是 O(K*N*logN) 甚至更慢，在 N 达到 100000 时可能超时。推荐使用「反向思考」的转化：\n设 g(t, j) 表示用 t 次移动、j 个鸡蛋最多能够从多少层楼中确定出 F，则\n    g(t, j) = g(t-1, j-1) + g(t-1, j) + 1\n答案即为满足 g(t, K) >= N 的最小 t。注意 K = 1 时答案为 N。",
+  "difficulty": "hard",
+  "time_limit_ms": 5000,
+  "memory_limit_mb": 256,
+  "starter_code": "# 鸡蛋掉落问题\n# 输入：一行两个整数 K（鸡蛋数）和 N（楼层数），1 <= K <= 100, 1 <= N <= 100000\n# 输出：一个整数，表示保证确定 F 所需的最少移动次数\n#\n# 思路提示（反向思考 + 覆盖层数 DP）：\n#   设 g(t, j) = 用 t 次移动、j 个鸡蛋，最多能从多少层楼中确定出临界楼层 F。\n#   递推：g(t, j) = g(t-1, j-1) + g(t-1, j) + 1\n#     解释：在第 g(t-1, j-1) + 1 层扔一次\n#       - 碎了：剩 j-1 个蛋、t-1 次机会，还能覆盖下面 g(t-1, j-1) 层\n#       - 没碎：剩 j 个蛋、t-1 次机会，还能覆盖上面 g(t-1, j) 层\n#       - 再加上当前这一层，共 g(t-1,j-1)+g(t-1,j)+1 层\n#   答案 = 满足 g(t, K) >= N 的最小 t。\n#   可以用一维数组 dp[j] 滚动更新（注意 j 要从大到小遍历）。\n#   特判：K == 1 时答案就是 N（只能逐层试）。\n\ndef min_moves(k: int, n: int) -> int:\n    # TODO: 实现上述逻辑，返回最少移动次数\n    pass\n\n\ndef main():\n    data = []\n    while len(data) < 2:\n        data.extend(input().split())\n    k = int(data[0])\n    n = int(data[1])\n    print(min_moves(k, n))\n\n\nif __name__ == \"__main__\":\n    main()\n",
+  "sample_solution": "def min_moves(k: int, n: int) -> int:\n    # 边界：没有楼层时不需要移动\n    if n <= 0:\n        return 0\n    # 只有 1 个鸡蛋时只能从第 1 层开始逐层向上试\n    if k == 1:\n        return n\n\n    # dp[j]: 当前已用 t 次移动、j 个鸡蛋时，最多能覆盖（确定）的楼层数\n    # 递推: dp[j] = dp[j] + dp[j-1] + 1  （j 从大到小滚动更新）\n    dp = [0] * (k + 1)\n    t = 0\n    while dp[k] < n:\n        t += 1\n        for j in range(k, 0, -1):\n            dp[j] = dp[j] + dp[j - 1] + 1\n    return t\n\n\ndef main():\n    data = []\n    while len(data) < 2:\n        data.extend(input().split())\n    k = int(data[0])\n    n = int(data[1])\n    print(min_moves(k, n))\n\n\nif __name__ == \"__main__\":\n    main()\n",
+  "public_cases": [
+    {
+      "case_id": "pub-1",
+      "stdin": "3 14\n",
+      "expected": "4\n"
+    },
+    {
+      "case_id": "pub-2",
+      "stdin": "2 100\n",
+      "expected": "14\n"
+    }
+  ],
+  "tags": [
+    "动态规划",
+    "数学",
+    "组合数学",
+    "二分查找"
+  ],
+  "adversarial_seed": []
+}

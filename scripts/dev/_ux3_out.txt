@@ -1,0 +1,35 @@
+﻿{
+  "onboarding": {
+    "visible": true,
+    "steps": 3,
+    "dismissed": true,
+    "staysDismissedAfterReload": true,
+    "reopenedByButton": true
+  },
+  "healthFail": {
+    "text": "服务未连接（点击重试）"
+  },
+  "healthRecover": {
+    "text": "Docker 就绪 · LLM ✓"
+  },
+  "loadFail": {
+    "landingHasError": true,
+    "retryBtn": true
+  },
+  "loadRecover": true,
+  "editorHasAdviceOnOpen": false,
+  "cancelBtnShown": true,
+  "wrongSubmit": {
+    "done": true,
+    "advice": "🔍\n下一步建议\n答案有误：公开用例 pub-1 没有通过。展开该用例对比「期望」和「实际」，检查边界条件（空输入、极端值、重复元素）。\nAI 对抗用例发现了隐藏缺陷——先不要只盯着公开样例，想想哪些奇怪输入会让你的代码出错。"
+  },
+  "cancel": {
+    "progressHasCancelMsg": true,
+    "btnReenabled": true,
+    "cancelBtnRemoved": true
+  },
+  "jsErrors": [],
+  "consoleMsgs": [
+    "ERROR: Failed to load problems: Error: net-down\n    at window.fetch (<anonymous>:1:143)\n    at apiFetch (http://127.0.0.1:8000/static/app.js:299:22)\n    at loadProblems (http://127.0.0.1:8000/static/app.js:659:24)\n    at retryLoadProblems (http://127.0.0.1:8000/static/app.js:699:3)\n    at <anonymous>:1:1"
+  ]
+}

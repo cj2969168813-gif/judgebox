@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>JudgeBox - 智能代码评测沙箱</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+<link rel="stylesheet" href="/static/vendor/codemirror.min.css">
+<link rel="stylesheet" href="/static/vendor/dracula.min.css">
+<link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+
+<a href="#mainArea" class="skip-link">跳到主要内容</a>
+
+<!-- ============ 顶栏：唯一的一套主导航 ============ -->
+<header class="app-header">
+  <button class="btn btn-ghost menu-toggle" id="menuToggle" type="button" data-action="toggleSidebar" aria-label="打开题目列表" aria-expanded="false" aria-controls="sidebar">
+    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+  </button>
+
+  <button class="logo-btn" type="button" data-action="goHome" title="返回题库">
+    <span class="logo-mark" aria-hidden="true">⚡</span> JudgeBox
+  </button>
+
+  <nav class="main-nav" id="mainNav" aria-label="主导航">
+    <button class="nav-btn active" type="button" data-nav="home" data-action="goHome">题库</button>
+    <button class="nav-btn" type="button" data-nav="submissions" data-action="enterSubmissionsMode">我的提交</button>
+    <button class="nav-btn" type="button" data-nav="myproblems" data-action="enterMyProblemsMode">我的题目</button>
+    <button class="nav-btn" type="button" data-nav="feed" data-action="enterFeedMode">关注动态</button>
+    <button class="nav-btn" type="button" data-nav="generate" data-action="enterGenerateMode">AI 出题</button>
+    <button class="nav-btn" type="button" data-nav="free" data-action="enterFreeMode">自由评测</button>
+  </nav>
+
+  <div class="header-right">
+    <span class="service-status" id="serviceStatus" data-action="recheckHealth" role="button" tabindex="0" title="点击重新检测服务状态">
+      <span class="status-dot" id="statusDot"></span>
+      <span class="status-text" id="statusText">连接中…</span>
+    </span>
+    <div id="authArea"></div>
+  </div>
+</header>
+
+<!-- ============ 主体 ============ -->
+<main class="landing-active" id="mainArea" tabindex="-1">
+
+  <!-- 侧边栏：只负责题目列表（移动端为抽屉） -->
+  <aside class="sidebar" id="sidebar" aria-label="题目列表">
+    <div class="sidebar-head">
+      <div class="sidebar-title">
+        <span id="sidebarTitle">题目列表</span>
+        <span class="count" id="sidebarCount"></span>
+      </div>
+      <div class="sidebar-search" id="sidebarSearchWrap">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <input id="sidebarSearch" class="input" type="search" placeholder="搜索题目…" aria-label="搜索题目">
+      </div>
+      <div class="filter-row" id="sidebarDiffFilter">
+        <button class="filter-btn active" data-filter="all" data-action="setFilter">全部</button>
+        <button class="filter-btn" data-filter="easy" data-action="setFilter">简单</button>
+        <button class="filter-btn" data-filter="medium" data-action="setFilter">中等</button>
+        <button class="filter-btn" data-filter="hard" data-action="setFilter">困难</button>
+      </div>
+      <div class="filter-row" id="sidebarAlgoToggleWrap">
+        <button class="filter-btn" id="algoFilterToggle" data-action="toggleAlgoFilter" aria-expanded="false">标签筛选 ▸</button>
+      </div>
+    </div>
+    <div class="algo-filter" id="algoFilter" style="display:none;"></div>
+    <div class="sidebar-filter-info" id="sidebarFilterInfo"></div>
+    <div class="problem-list" id="problemList"></div>
+  </aside>
+  <div class="sidebar-backdrop" id="sidebarBackdrop" data-action="closeSidebar" aria-label="关闭题目列表"></div>
+
+  <div class="content">
+
+    <!-- ============ 首页：题库 ============ -->
+    <div id="landingPage" class="landing-page">
+      <div class="landing-inner">
+
+        <div class="landing-hero">
+          <div>
+            <h2>JudgeBox 智能评测</h2>
+            <p>选一道题开始挑战。支持 Python / C++ / Java / JavaScript，每次提交都会跑公开用例、隐藏用例和 AI 对抗用例。</p>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn btn-secondary" data-action="enterFreeMode">自由评测</button>
+            <button class="btn btn-primary" data-action="enterGenerateMode">AI 出题</button>
+          </div>
+        </div>
+
+        <!-- 个人进度（登录后显示） -->
+        <div id="progressStrip" style="display:none;"></div>
+        <div id="continueBox" style="display:none;"></div>
+
+        <!-- 新手引导 -->
+        <div class="onboarding" id="onboardingGuide" style="display:none;" aria-label="新手引导">
+          <div class="onboarding-head">
+            <span>三步开始刷题</span>
+            <button type="button" class="onboarding-close" data-action="dismissOnboarding" aria-label="关闭新手引导" title="关闭新手引导">×</button>
+          </div>
+          <ol class="onboarding-steps">
+            <li><b><span class="step-no">1</span>选一道题</b>从下面的题库挑一道，或用「AI 出题」描述一句话生成新题。</li>
+            <li><b><span class="step-no">2</span>写代码并提交</b>评测会跑公开用例、隐藏用例和 AI 对抗用例，并给出分项得分。</li>
+            <li><b><span class="step-no">3</span>看反馈再改进</b>按「下一步建议」定位失败用例，或用「样例调试」单独跑某个样例。</li>
+          </ol>
+        </div>
+
+        <!-- 工具条 -->
+        <div class="landing-toolbar">
+          <div class="landing-search-row">
+            <div class="landing-search">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+              <input id="landingSearch" class="input" type="search" placeholder="搜索题目标题、描述或标签…" aria-label="搜索题目">
+            </div>
+            <select id="landingSort" class="select" style="width:auto;" aria-label="排序方式">
+              <option value="default">默认顺序</option>
+              <option value="easy">难度：简单优先</option>
+              <option value="hard">难度：困难优先</option>
+              <option value="title">按标题</option>
+              <option value="unsolved">未通过优先</option>
+            </select>
+          </div>
+          <div class="landing-filters" id="landingFilters">
+            <span class="filter-group-label">难度</span>
+            <button class="filter-btn active" data-filter="all" data-action="setFilter">全部</button>
+            <button class="filter-btn" data-filter="easy" data-action="setFilter">简单</button>
+            <button class="filter-btn" data-filter="medium" data-action="setFilter">中等</button>
+            <button class="filter-btn" data-filter="hard" data-action="setFilter">困难</button>
+            <button class="filter-btn" id="landingFollowFilter" data-action="toggleFollowFilter" style="display:none;" title="只看我关注的出题人发布的公开题目">只看关注</button>
+          </div>
+          <div class="landing-filters" id="landingAlgoFilter"></div>
+        </div>
+
+        <div class="landing-grid" id="landingGrid"></div>
+      </div>
+    </div>
+
+    <!-- ============ AI 出题 ============ -->
+    <div id="generatePanel" style="display:none;" class="page-panel">
+      <div class="page-inner gen-panel">
+        <div class="page-head">
+          <div>
+            <h2>AI 出题</h2>
+            <div class="sub">用一句话描述你想出的编程题，AI 会生成题面、样例、隐藏用例和参考解。</div>
+          </div>
+        </div>
+
+        <label class="sr-only" for="genDescInput">题目描述</label>
+        <textarea id="genDescInput" class="textarea gen-desc-input" placeholder="例如：给定一个整数数组和一个目标值，找出数组中两个数使它们的和等于目标值，返回它们的索引…"></textarea>
+        <div class="gen-chips" id="genChips">
+          <button type="button" class="gen-chip" data-action="fillGenDesc" data-desc="给定一个只包含 '(' 和 ')' 的字符串，判断括号是否有效匹配">括号匹配</button>
+          <button type="button" class="gen-chip" data-action="fillGenDesc" data-desc="给定一个整数数组，找出其中和最大的连续子数组，返回这个最大和">最大子数组和</button>
+          <button type="button" class="gen-chip" data-action="fillGenDesc" data-desc="给定一个字符串，判断它是否是回文串（忽略大小写和非字母数字字符）">判断回文串</button>
+          <button type="button" class="gen-chip" data-action="fillGenDesc" data-desc="给定一个由小写字母组成的字符串，找出其中不含重复字符的最长子串的长度">最长无重复子串</button>
+        </div>
+
+        <button type="button" class="gen-settings-toggle" id="genSettingsToggle" aria-expanded="false" data-action="toggleGenSettings">
+          <span class="arrow" aria-hidden="true">▸</span> 高级设置
+        </button>
+
+        <div class="gen-settings" id="genSettings">
+          <div class="gen-row full">
+            <label for="genIsPublic">题目可见性</label>
+            <select id="genIsPublic" class="select">
+              <option value="true">公开（所有人可见）</option>
+              <option value="false">私有（仅自己可见）</option>
+            </select>
+          </div>
+          <div class="gen-row">
+            <label for="genDifficulty">难度</label>
+            <select id="genDifficulty" class="select">
+              <option value="auto">自动判断</option>
+              <option value="easy">简单</option>
+              <option value="medium">中等</option>
+              <option value="hard">困难</option>
+            </select>
+          </div>
+          <div class="gen-row">
+            <label for="genTimeLimit">时间限制</label>
+            <div class="with-unit"><input type="number" id="genTimeLimit" class="input" value="3000" min="500" max="30000" step="500"><span class="unit">毫秒</span></div>
+          </div>
+          <div class="gen-row">
+            <label for="genPublicCount">公开用例数</label>
+            <div class="range-head"><input type="range" id="genPublicCount" min="1" max="10" value="3"><span class="range-val" id="genPublicVal">3</span></div>
+          </div>
+          <div class="gen-row">
+            <label for="genMemLimit">内存限制</label>
+            <div class="with-unit"><input type="number" id="genMemLimit" class="input" value="256" min="64" max="1024" step="64"><span class="unit">MB</span></div>
+          </div>
+          <div class="gen-row">
+            <label for="genHiddenCount">隐藏用例数</label>
+            <div class="range-head"><input type="range" id="genHiddenCount" min="1" max="10" value="3"><span class="range-val" id="genHiddenVal">3</span></div>
+          </div>
+        </div>
+
+        <div class="gen-actions">
+          <button class="btn btn-primary" id="genSubmitBtn" data-action="startGenerate">
+            <span id="genSubmitText">生成题目</span>
+            <div class="spinner" id="genSpinner"></div>
+          </button>
+          <span class="gen-hint" style="margin-top:0;">生成通常需要 10–30 秒，可以先看看已有的题。</span>
+        </div>
+
+        <div class="gen-progress" id="genProgress"></div>
+      </div>
+    </div>
+
+    <!-- ============ 题目面板 ============ -->
+    <div class="problem-panel" id="problemPanel" style="display:none;">
+      <div class="problem-tabs" id="problemTabs" role="tablist">
+        <button class="ptab active" role="tab" data-ptab="desc" data-action="switchProblemTab">题目</button>
+        <button class="ptab" role="tab" data-ptab="solutions" data-action="switchProblemTab">题解</button>
+        <button class="ptab" role="tab" data-ptab="comments" data-action="switchProblemTab">讨论</button>
+        <button class="ptab" role="tab" data-ptab="leaderboard" data-action="switchProblemTab">排行榜</button>
+      </div>
+      <div class="ptab-content" id="ptab-desc">
+        <div class="problem-head">
+          <div>
+            <h2 id="problemTitle"></h2>
+            <div class="problem-meta" id="problemMeta"></div>
+          </div>
+          <div style="display:flex;gap:6px;align-items:center;">
+            <button class="btn btn-ghost btn-sm" id="prevProblemBtn" data-action="gotoPrevProblem" title="上一题">← 上一题</button>
+            <button class="btn btn-ghost btn-sm" id="nextProblemBtn" data-action="gotoNextProblem" title="下一题">下一题 →</button>
+          </div>
+        </div>
+        <div class="problem-creator" id="problemCreator" style="display:none;"></div>
+        <div class="desc" id="problemDesc"></div>
+        <div class="samples" id="problemSamples"></div>
+        <div class="tags" id="problemTags"></div>
+      </div>
+      <div class="ptab-content reading" id="ptab-solutions" style="display:none;">
+        <div id="solutionsBox"></div>
+      </div>
+      <div class="ptab-content reading" id="ptab-comments" style="display:none;">
+        <div id="commentsBox"></div>
+      </div>
+      <div class="ptab-content reading" id="ptab-leaderboard" style="display:none;">
+        <div class="leaderboard-box" id="leaderboardBox"></div>
+      </div>
+    </div>
+    <div class="panel-resizer" id="panelResizer" style="display:none;" title="拖拽调整题面区域高度"></div>
+
+    <!-- ============ 编辑器 + 结果 ============ -->
+    <div class="editor-area" style="display:none;">
+      <div class="editor-pane">
+        <div class="toolbar">
+          <div class="toolbar-group">
+            <button class="btn btn-primary" id="submitBtn" disabled title="提交评测（Ctrl / ⌘ + Enter）">
+              <span id="submitText">提交评测</span>
+              <div class="spinner" id="submitSpinner"></div>
+            </button>
+            <button class="btn btn-secondary" id="debugInputBtn" disabled title="用样例输入单独跑一次你的代码，不计入提交">样例调试</button>
+          </div>
+          <div class="toolbar .spacer"></div>
+          <div class="toolbar-group">
+            <select class="lang-select" id="langSelect" aria-label="编程语言">
+              <option value="python">Python</option>
+              <option value="cpp">C++</option>
+              <option value="java">Java</option>
+              <option value="javascript">JavaScript</option>
+            </select>
+            <button class="btn btn-ghost btn-sm" id="sampleBtn" disabled title="查看本题自带的标准答案（提交一次后解锁）">参考答案</button>
+            <button class="btn btn-ghost btn-sm" id="resetBtn" title="重置为初始代码">重置</button>
+          </div>
+          <div class="toolbar-group" id="judgeOptions">
+            <span class="divider"></span>
+            <label class="toggle-label" id="advToggleLabel" title="让 AI 额外生成变异用例，检验代码健壮性（会增加评测耗时）">
+              <input type="checkbox" id="adversarialToggle" checked><span class="lbl-full">AI 对抗测试</span><span class="lbl-short">对抗</span>
+            </label>
+            <label class="toggle-label" id="analysisToggleLabel" title="评测后给出复杂度、风格分和改进建议">
+              <input type="checkbox" id="analysisToggle" checked><span class="lbl-full">代码分析</span><span class="lbl-short">分析</span>
+            </label>
+          </div>
+        </div>
+        <div id="readonlyBanner" class="readonly-banner" style="display:none;">
+          <span>正在回看历史提交，代码为只读。要继续做题请点「返回提交记录」再选题目，或直接从题库打开这道题。</span>
+        </div>
+        <div id="customInputPanel" class="custom-input-panel" style="display:none;">
+          <div class="ci-head">
+            <label for="customInput">自定义输入（stdin）</label>
+            <button class="btn btn-secondary btn-xs" id="fillSampleInputBtn" style="display:none;" data-action="fillSampleInput">填入样例输入</button>
+          </div>
+          <textarea id="customInput" class="textarea" rows="3" placeholder="在这里输入测试数据…" aria-label="自定义输入（stdin）"></textarea>
+        </div>
+        <div class="cm-container" id="editorContainer"></div>
+      </div>
+
+      <div class="results-pane">
+        <div class="results-header" id="resultsHeader">
+          <span class="rh-title" id="resultsHeaderText">评测结果</span>
+          <span style="display:flex;gap:6px;">
+            <button class="btn btn-secondary btn-xs" id="backToFeedBtn" style="display:none;" data-action="enterFeedMode">← 返回动态</button>
+            <button class="btn btn-secondary btn-xs" id="backToSubsBtn" style="display:none;" data-action="enterSubmissionsMode">← 返回提交记录</button>
+          </span>
+        </div>
+        <div class="results-body" id="resultsBody">
+          <div class="empty-state">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
+            </svg>
+            <span>选择题目并提交代码以查看结果</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<script src="/static/vendor/codemirror.min.js"></script>
+<script src="/static/vendor/python.min.js"></script>
+<script src="/static/vendor/clike.min.js"></script>
+<script src="/static/vendor/javascript.min.js"></script>
+<script src="/static/vendor/marked.min.js"></script>
+<script src="/static/app.js"></script>
+</body>
+</html>

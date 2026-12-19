@@ -1,0 +1,34 @@
+{
+  "id": "custom-1072",
+  "title": "停车场收费计算",
+  "description": "## 题目描述\n\n某停车场的收费规则如下（设停车时长为 d 分钟）：\n\n1. 若 d ≤ 30：免费，费用为 0 元；\n2. 若 30 < d ≤ 120：按每小时 5 元收费，不足 1 小时按 1 小时计算，即费用 = ⌈d / 60⌉ × 5；\n3. 若 d > 120：前 2 小时固定收 10 元，超过 2 小时的部分按每小时 3 元收费，不足 1 小时按 1 小时计算，即费用 = 10 + ⌈(d − 120) / 60⌉ × 3。\n\n其中 ⌈x⌉ 表示对 x 向上取整。\n\n现在给定一辆车的进入时间和离开时间，请计算该车应缴的停车费。\n\n## 输入格式\n\n一行，包含两个时间 `HH:MM`，中间用一个空格分隔，分别表示进入时间和离开时间。\n\n保证：00 ≤ HH ≤ 23，00 ≤ MM ≤ 59，且离开时间不早于进入时间（两者均为同一天的时间）。\n\n## 输出格式\n\n输出一个整数，表示应缴的停车费（单位：元）。\n\n## 样例说明\n\n**样例 1**：输入 `08:00 08:30`，停车 30 分钟，不超过 30 分钟免费，输出 `0`。\n\n**样例 2**：输入 `10:20 12:20`，停车 120 分钟，属于第 2 档，⌈120/60⌉ × 5 = 10，输出 `10`。\n\n**样例 3**：输入 `14:05 17:30`，停车 205 分钟，属于第 3 档，10 + ⌈85/60⌉ × 3 = 10 + 2 × 3 = 16，输出 `16`。\n\n**其他示例**：\n- `08:00 08:31` → 31 分钟 → ⌈31/60⌉ × 5 = 5\n- `08:00 10:01` → 121 分钟 → 10 + ⌈1/60⌉ × 3 = 13\n\n## 限制\n\n- 时间限制：2000ms\n- 内存限制：64MB",
+  "difficulty": "easy",
+  "time_limit_ms": 2000,
+  "memory_limit_mb": 64,
+  "starter_code": "# 停车场收费计算\n# 输入：一行，两个时间 HH:MM HH:MM（进入时间 离开时间）\n# 输出：一个整数，表示应缴停车费（元）\n\n\ndef to_minutes(t):\n    \"\"\"把 HH:MM 转换成从 00:00 起的分钟数\"\"\"\n    h, m = t.split(':')\n    return int(h) * 60 + int(m)\n\n\ndef main():\n    data = input().split()\n    enter = to_minutes(data[0])\n    leave = to_minutes(data[1])\n\n    # TODO: 计算停车时长（分钟）\n    duration = 0\n\n    # TODO: 根据收费规则计算费用\n    #   1) duration <= 30        -> 0\n    #   2) 30 < duration <= 120  -> ceil(duration / 60) * 5\n    #   3) duration > 120        -> 10 + ceil((duration - 120) / 60) * 3\n    # 提示：整数向上取整可以写成 -(-x // y)\n    fee = 0\n\n    print(fee)\n\n\nif __name__ == '__main__':\n    main()\n",
+  "sample_solution": "def to_minutes(t):\n    \"\"\"把 HH:MM 转换成从 00:00 起的分钟数\"\"\"\n    h, m = t.split(':')\n    return int(h) * 60 + int(m)\n\n\ndef ceil_div(a, b):\n    \"\"\"a / b 向上取整（a, b 均为非负整数）\"\"\"\n    return -(-a // b)\n\n\ndef main():\n    data = input().split()\n    enter = to_minutes(data[0])\n    leave = to_minutes(data[1])\n\n    duration = leave - enter\n\n    if duration <= 30:\n        fee = 0\n    elif duration <= 120:\n        fee = ceil_div(duration, 60) * 5\n    else:\n        fee = 10 + ceil_div(duration - 120, 60) * 3\n\n    print(fee)\n\n\nif __name__ == '__main__':\n    main()\n",
+  "public_cases": [
+    {
+      "case_id": "pub-1",
+      "stdin": "08:00 08:30\n",
+      "expected": "0\n"
+    },
+    {
+      "case_id": "pub-2",
+      "stdin": "10:20 12:20\n",
+      "expected": "10\n"
+    },
+    {
+      "case_id": "pub-3",
+      "stdin": "14:05 17:30\n",
+      "expected": "16\n"
+    }
+  ],
+  "tags": [
+    "数学",
+    "条件判断",
+    "字符串处理",
+    "向上取整"
+  ],
+  "adversarial_seed": []
+}

@@ -1,0 +1,34 @@
+{
+  "id": "custom-19522",
+  "title": "判断两个字符串是否互为变位词",
+  "description": "给定两个字符串 s1 和 s2，判断 s1 中的字符经过重新排列（即成为 s2 的一个变位词/字母重排词）后，能否恰好变成 s2。\n\n也就是说，需要判断两个字符串包含的字符种类以及每个字符出现的次数是否完全相同（区分大小写，空格、数字、标点等普通字符也计入统计）。\n\n【输入格式】\n输入共两行：\n- 第一行：字符串 s1\n- 第二行：字符串 s2\n\n字符串仅由可打印字符（字母、数字、空格、标点等）组成，长度不超过 100000，比较时区分大小写，空格也视为一个普通字符参与统计。若某一行缺失（到达文件结尾），则按空字符串处理。\n\n【输出格式】\n输出一行：\n- 如果 s1 的字符重新排列后可以变成 s2，输出 \"Yes\"\n- 否则输出 \"No\"\n\n【时间限制】3000ms\n【内存限制】256MB\n\n【示例说明】\n输入 \"abc\" 和 \"bca\"：两者都由字符 a、b、c 各一个组成，输出 \"Yes\"。\n输入 \"hello\" 和 \"world\"：字符组成不同，输出 \"No\"。",
+  "difficulty": "easy",
+  "time_limit_ms": 3000,
+  "memory_limit_mb": 256,
+  "starter_code": "# 读取两个字符串（注意：字符串可能为空行，也可能包含空格）\n# TODO: 读取第一行字符串 s1\ndef read_line():\n    try:\n        return input()\n    except EOFError:\n        return \"\"\n\ns1 = read_line()\ns2 = read_line()\n\n# TODO: 判断 s1 与 s2 是否互为变位词\n#   思路提示：\n#   1. 若长度不同，直接不可能；\n#   2. 否则统计每个字符出现的次数（例如使用字典或 collections.Counter），\n#      再比较两个统计结果是否完全一致。\n#   注意：区分大小写，空格等字符也要统计。\n\n# TODO: 输出结果，能重排输出 \"Yes\"，否则输出 \"No\"\nprint(\"No\")\n",
+  "sample_solution": "from collections import Counter\n\n\ndef read_line():\n    try:\n        return input()\n    except EOFError:\n        return \"\"\n\n\ndef main():\n    s1 = read_line()\n    s2 = read_line()\n\n    if len(s1) != len(s2):\n        print(\"No\")\n        return\n\n    c1 = Counter(s1)\n    c2 = Counter(s2)\n\n    if c1 == c2:\n        print(\"Yes\")\n    else:\n        print(\"No\")\n\n\nif __name__ == \"__main__\":\n    main()\n",
+  "public_cases": [
+    {
+      "case_id": "pub-1",
+      "stdin": "abc\nbca\n",
+      "expected": "Yes\n"
+    },
+    {
+      "case_id": "pub-2",
+      "stdin": "hello\nworld\n",
+      "expected": "No\n"
+    },
+    {
+      "case_id": "pub-3",
+      "stdin": "Listen\nSilent\n",
+      "expected": "No"
+    }
+  ],
+  "tags": [
+    "string",
+    "hash-table",
+    "sorting",
+    "counting"
+  ],
+  "adversarial_seed": []
+}

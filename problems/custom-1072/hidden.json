@@ -1,0 +1,19 @@
+{
+  "cases": [
+    {
+      "case_id": "hid-1",
+      "stdin": "00:00 00:31\n",
+      "expected": "5\n"
+    },
+    {
+      "case_id": "hid-2",
+      "stdin": "13:00 15:01\n",
+      "expected": "13\n"
+    },
+    {
+      "case_id": "hid-3",
+      "stdin": "00:00 23:59\n",
+      "expected": "76\n"
+    }
+  ]
+}
